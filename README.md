@@ -1,113 +1,83 @@
-# 🚀 Nombre del Proyecto
+# Análisis de Rendimiento de Tiendas (RetailNow)
 
-<!-- Opcional: Añade algunos badges aquí para mostrar el estado del build, la versión, etc. -->
-<!-- Ejemplos: -->
-<!-- !GitHub license -->
-<!-- !npm version -->
+Este proyecto es un análisis de datos para la empresa ficticia **RetailNow**. El objetivo es procesar y analizar datos de ventas, inventarios y satisfacción del cliente de una cadena de tiendas minoristas para identificar el rendimiento de las sucursales y ayudar a la dirección a tomar decisiones estratégicas.
 
-> Una descripción corta y atractiva de lo que hace tu proyecto. Intenta que sea de una o dos frases.
+El análisis se implementa en un Jupyter Notebook (`.ipynb`) utilizando Pandas para la manipulación de datos y Numpy para cálculos numéricos.
 
-Una descripción más detallada sobre el propósito del proyecto, el problema que resuelve y para quién está dirigido.
+## 🚀 Análisis Realizado
 
----
+El notebook `analisis_red_tiendas.ipynb` incluye los siguientes pasos:
 
-### ✨ Características Principales
+* **Carga y Limpieza:** Carga de datos desde archivos CSV y eliminación de filas con valores nulos (`dropna()`).
+* **Análisis de Ventas (Pandas):**
+    * Cálculo de ingresos totales por transacción.
+    * Agrupación de ventas totales por tienda y por producto.
+    * Generación de estadísticas descriptivas.
+* **Análisis de Inventarios (Pandas):**
+    * Cálculo de la rotación de inventarios (Ventas / Stock).
+    * Filtrado para identificar productos con **inventario crítico** (ventas menores al 10% del stock).
+* **Análisis de Satisfacción (Pandas):**
+    * Vinculación de la satisfacción del cliente con los ingresos por tienda.
+    * Filtrado de tiendas con **baja satisfacción** (menor al 60%).
+* **Operaciones Numéricas (Numpy):**
+    * Cálculo de la **mediana** y **desviación estándar** de las ventas totales por tienda.
+    * Simulación de proyecciones de ventas futuras usando arrays aleatorios.
 
-*   **Característica 1:** Descripción breve de esta funcionalidad.
-*   **Característica 2:** Descripción breve de esta funcionalidad.
-*   **Característica 3:** Descripción breve de esta funcionalidad.
+## 🛠️ Tecnologías Utilizadas
 
----
+* **Python 3.x**
+* **Pandas:** Para la manipulación y análisis de DataFrames.
+* **Numpy:** Para operaciones numéricas, estadísticas y simulación.
+* **Jupyter Notebook:** Para el análisis interactivo (ejecutado en VS Code).
 
-### 🛠️ Tecnologías Utilizadas
+## ⚙️ Configuración y Uso
 
-Lista de las principales tecnologías, frameworks y librerías que usaste.
+Sigue estos pasos para ejecutar el análisis en tu máquina local.
 
-*   React - Framework de frontend.
-*   Node.js - Entorno de ejecución para el backend.
-*   Express - Framework para el servidor.
-*   MongoDB - Base de datos NoSQL.
-*   JWT - Para la autenticación.
+### 1. Prerrequisitos
 
----
+* [Python 3.8+](https://www.python.org/downloads/)
+* [Visual Studio Code](https://code.visualstudio.com/)
+* [Extensión de Jupyter para VS Code](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter)
 
-### ⚙️ Instalación y Puesta en Marcha
+### 2. Instalación
 
-Sigue estos pasos para tener una copia local del proyecto funcionando.
-
-**Prerrequisitos**
-
-Asegúrate de tener instalado:
-*   Node.js (v18.x o superior)
-*   npm o yarn
-
-**Pasos de Instalación**
-
-1.  **Clona el repositorio**
+1.  **Clona el repositorio:**
     ```bash
-    git clone https://github.com/tu-usuario/nombre-del-proyecto.git
+    git clone [https://github.com/tu-usuario/tu-repositorio.git](https://github.com/tu-usuario/tu-repositorio.git)
+    cd tu-repositorio
     ```
 
-2.  **Navega a la carpeta del proyecto**
+2.  **Crea y activa un entorno virtual:**
+    * En macOS/Linux:
+        ```bash
+        python3 -m venv venv
+        source venv/bin/activate
+        ```
+    * En Windows:
+        ```bash
+        python -m venv venv
+        .\venv\Scripts\activate
+        ```
+
+3.  **Instala las dependencias:**
     ```bash
-    cd nombre-del-proyecto
+    pip install pandas numpy jupyter
     ```
 
-3.  **Instala las dependencias**
-    ```bash
-    npm install
-    ```
-    o si usas yarn:
-    ```bash
-    yarn install
-    ```
+### 3. Archivos de Datos
 
-4.  **Configura las variables de entorno**
-    Crea un archivo `.env` en la raíz del proyecto y añade las siguientes variables (puedes basarte en el archivo `.env.example` si lo creaste):
-    ```
-    PORT=3001
-    DATABASE_URL="tu_string_de_conexion_a_la_bd"
-    JWT_SECRET="tu_clave_secreta_para_jwt"
-    ```
+Este repositorio no incluye los archivos de datos (ver `.gitignore`). Para ejecutar el notebook, **debes colocar los siguientes archivos CSV en la raíz del proyecto**:
 
----
+* `sales.csv`
+* `inventories.csv`
+* `satisfaction.csv`
 
-### ▶️ Cómo Usar el Proyecto
+**Importante:** El script `analisis_red_tiendas.ipynb` asume que las rutas de los archivos son `/workspace/filename.csv`. Deberás **modificar las rutas de los archivos en el notebook** para que coincidan con tu entorno local (por ejemplo, `'sales.csv'`, `'inventories.csv'`, etc.).
 
-Una vez instalado, puedes iniciar el servidor de desarrollo con:
+### 4. Ejecutar el Análisis
 
-```bash
-npm run dev
-```
-
-Esto iniciará la aplicación en `http://localhost:3001` (o el puerto que hayas configurado).
-
-<!-- Opcional: Añade aquí endpoints de la API, ejemplos de uso, etc. -->
-
----
-
-### 🤝 Contribuciones
-
-Las contribuciones son lo que hace que la comunidad de código abierto sea un lugar increíble para aprender, inspirar y crear. Cualquier contribución que hagas será **muy apreciada**.
-
-Si tienes una sugerencia para mejorar esto, por favor haz un "fork" del repositorio y crea una "pull request". También puedes simplemente abrir un "issue" con la etiqueta "enhancement".
-
-1.  Haz un Fork del proyecto.
-2.  Crea tu Feature Branch (`git checkout -b feature/AmazingFeature`).
-3.  Haz Commit de tus cambios (`git commit -m 'Add some AmazingFeature'`).
-4.  Haz Push a la Branch (`git push origin feature/AmazingFeature`).
-5.  Abre una Pull Request.
-
----
-
-### 📄 Licencia
-
-Distribuido bajo la Licencia MIT. Ve el archivo `LICENSE` para más información.
-
----
-
-### 📧 Contacto
-
-Tu Nombre - @TuTwitter - tu.email@ejemplo.com
-
-Link del Proyecto: https://github.com/tu-usuario/nombre-del-proyecto
+1.  Abre la carpeta del proyecto en Visual Studio Code.
+2.  Abre el archivo `analisis_red_tiendas.ipynb`.
+3.  Asegúrate de que VS Code esté usando el intérprete de Python de tu entorno virtual (`venv`).
+4.  Ejecuta las celdas del notebook de arriba a abajo para ver el análisis completo.
